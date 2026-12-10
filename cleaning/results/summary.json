@@ -1,0 +1,250 @@
+{
+  "window": "2015-2024",
+  "generated": "2026-12-03",
+  "params": [
+    {
+      "param": "PM25",
+      "rows_final": 5627462,
+      "valid_rows": 5309829,
+      "valid_rate_pct": 94.36,
+      "steps": [
+        {
+          "step": "1_load_filter",
+          "param": "PM25",
+          "window": "2015-2024",
+          "rows_loaded": 5840441,
+          "rows_per_year": {
+            "2015": 574901,
+            "2016": 529763,
+            "2017": 606525,
+            "2018": 557717,
+            "2019": 566637,
+            "2020": 564130,
+            "2021": 575209,
+            "2022": 639122,
+            "2023": 638677,
+            "2024": 587760
+          }
+        },
+        {
+          "step": "2_parse_types",
+          "rows": 5840441,
+          "unparseable_dates": 0,
+          "null_after_parse": {
+            "RAW_VALUE": 385877,
+            "ROUNDED_VALUE": 385877
+          }
+        },
+        {
+          "step": "3_missing_report",
+          "rows": 5840441,
+          "missing_raw_value": 385877,
+          "missing_rate_pct": 6.61,
+          "policy": "keep gaps, no imputation"
+        },
+        {
+          "step": "4_dedup",
+          "rows_before": 5840441,
+          "rows_after": 5627462,
+          "duplicates_removed": 212979,
+          "duplicate_rate_pct": 3.65,
+          "unique_station_hour": true,
+          "rule": "one per (EMS_ID, DATE_PST): prefer valid, then max RAW_VALUE"
+        },
+        {
+          "step": "5_outliers",
+          "rows": 5627462,
+          "allow_negative": false,
+          "negatives_flagged": 40,
+          "negatives_present": 40,
+          "value_min": 0.0,
+          "value_max": 2112.479,
+          "policy": "mark negatives invalid (unless allowed), keep real high values"
+        }
+      ]
+    },
+    {
+      "param": "TEMP_MEAN",
+      "rows_final": 5165932,
+      "valid_rows": 5008585,
+      "valid_rate_pct": 96.95,
+      "steps": [
+        {
+          "step": "1_load_filter",
+          "param": "TEMP_MEAN",
+          "window": "2015-2024",
+          "rows_loaded": 5165932,
+          "rows_per_year": {
+            "2015": 527330,
+            "2016": 498979,
+            "2017": 502512,
+            "2018": 471163,
+            "2019": 500939,
+            "2020": 507139,
+            "2021": 505098,
+            "2022": 553470,
+            "2023": 549910,
+            "2024": 549392
+          }
+        },
+        {
+          "step": "2_parse_types",
+          "rows": 5165932,
+          "unparseable_dates": 0,
+          "null_after_parse": {
+            "RAW_VALUE": 157347,
+            "ROUNDED_VALUE": 157347
+          }
+        },
+        {
+          "step": "3_missing_report",
+          "rows": 5165932,
+          "missing_raw_value": 157347,
+          "missing_rate_pct": 3.05,
+          "policy": "keep gaps, no imputation"
+        },
+        {
+          "step": "4_dedup",
+          "rows_before": 5165932,
+          "rows_after": 5165932,
+          "duplicates_removed": 0,
+          "duplicate_rate_pct": 0.0,
+          "unique_station_hour": true,
+          "rule": "one per (EMS_ID, DATE_PST): prefer valid, then max RAW_VALUE"
+        },
+        {
+          "step": "5_outliers",
+          "rows": 5165932,
+          "allow_negative": true,
+          "negatives_flagged": 0,
+          "negatives_present": 1045382,
+          "value_min": -62.16,
+          "value_max": 112.3,
+          "policy": "mark negatives invalid (unless allowed), keep real high values"
+        }
+      ]
+    },
+    {
+      "param": "WSPD_SCLR",
+      "rows_final": 5003164,
+      "valid_rows": 4665897,
+      "valid_rate_pct": 93.26,
+      "steps": [
+        {
+          "step": "1_load_filter",
+          "param": "WSPD_SCLR",
+          "window": "2015-2024",
+          "rows_loaded": 5003164,
+          "rows_per_year": {
+            "2015": 484938,
+            "2016": 468276,
+            "2017": 485917,
+            "2018": 462403,
+            "2019": 492179,
+            "2020": 445996,
+            "2021": 504883,
+            "2022": 559270,
+            "2023": 549910,
+            "2024": 549392
+          }
+        },
+        {
+          "step": "2_parse_types",
+          "rows": 5003164,
+          "unparseable_dates": 0,
+          "null_after_parse": {
+            "RAW_VALUE": 337199,
+            "ROUNDED_VALUE": 337199
+          }
+        },
+        {
+          "step": "3_missing_report",
+          "rows": 5003164,
+          "missing_raw_value": 337199,
+          "missing_rate_pct": 6.74,
+          "policy": "keep gaps, no imputation"
+        },
+        {
+          "step": "4_dedup",
+          "rows_before": 5003164,
+          "rows_after": 5003164,
+          "duplicates_removed": 0,
+          "duplicate_rate_pct": 0.0,
+          "unique_station_hour": true,
+          "rule": "one per (EMS_ID, DATE_PST): prefer valid, then max RAW_VALUE"
+        },
+        {
+          "step": "5_outliers",
+          "rows": 5003164,
+          "allow_negative": false,
+          "negatives_flagged": 68,
+          "negatives_present": 68,
+          "value_min": 0.0,
+          "value_max": 84.98991,
+          "policy": "mark negatives invalid (unless allowed), keep real high values"
+        }
+      ]
+    },
+    {
+      "param": "HUMIDITY",
+      "rows_final": 4339787,
+      "valid_rows": 4164520,
+      "valid_rate_pct": 95.96,
+      "steps": [
+        {
+          "step": "1_load_filter",
+          "param": "HUMIDITY",
+          "window": "2015-2024",
+          "rows_loaded": 4339787,
+          "rows_per_year": {
+            "2015": 438001,
+            "2016": 407533,
+            "2017": 414912,
+            "2018": 383563,
+            "2019": 417842,
+            "2020": 428158,
+            "2021": 431286,
+            "2022": 476445,
+            "2023": 471711,
+            "2024": 470336
+          }
+        },
+        {
+          "step": "2_parse_types",
+          "rows": 4339787,
+          "unparseable_dates": 0,
+          "null_after_parse": {
+            "RAW_VALUE": 175265,
+            "ROUNDED_VALUE": 175265
+          }
+        },
+        {
+          "step": "3_missing_report",
+          "rows": 4339787,
+          "missing_raw_value": 175265,
+          "missing_rate_pct": 4.04,
+          "policy": "keep gaps, no imputation"
+        },
+        {
+          "step": "4_dedup",
+          "rows_before": 4339787,
+          "rows_after": 4339787,
+          "duplicates_removed": 0,
+          "duplicate_rate_pct": 0.0,
+          "unique_station_hour": true,
+          "rule": "one per (EMS_ID, DATE_PST): prefer valid, then max RAW_VALUE"
+        },
+        {
+          "step": "5_outliers",
+          "rows": 4339787,
+          "allow_negative": false,
+          "negatives_flagged": 2,
+          "negatives_present": 2,
+          "value_min": 0.298,
+          "value_max": 106.1,
+          "policy": "mark negatives invalid (unless allowed), keep real high values"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "window": "2015-2024",
+  "threshold": 27,
+  "percentile": 95,
+  "qualifying_station_days": 218667,
+  "national_episode_days": 4240,
+  "percentile_episode_days": 10859,
+  "both": 4050,
+  "national_only": 190,
+  "percentile_only": 6809,
+  "union": 11049,
+  "jaccard_pct": 36.65,
+  "national_also_pctl_pct": 95.52,
+  "pctl_also_national_pct": 37.3,
+  "national_only_mean": 34.8,
+  "percentile_only_mean": 16.8,
+  "stations_p95_above_threshold": 4,
+  "output": "output/episode_agreement_2015_2024.csv.gz"
+}

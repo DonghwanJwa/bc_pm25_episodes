@@ -1,0 +1,23 @@
+# Large, regenerable data artifacts (keep these out of GitHub)
+cleaning/output/
+experiment/output/
+backups/
+
+# Raw dataset is external to the repo (set BC_AIR_DATA to point at it)
+data/
+AnnualSummary/
+
+# Compressed / pickled data
+*.pkl
+*.csv.gz
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# OS / editor
+.DS_Store
+.ipynb_checkpoints/

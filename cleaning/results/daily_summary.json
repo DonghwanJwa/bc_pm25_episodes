@@ -1,0 +1,15 @@
+{
+  "window": "2015-2024",
+  "min_valid_hours": 18,
+  "station_days_total": 234579,
+  "station_days_kept": 220966,
+  "kept_pct": 94.2,
+  "stations": 96,
+  "daily_mean_median": 4.8,
+  "daily_mean_p95": 16.4,
+  "daily_mean_max": 850.5,
+  "days_above_threshold": 4281,
+  "pct_above_threshold": 1.94,
+  "threshold": 27,
+  "output": "output/pm25_daily_2015_2024.csv.gz"
+}

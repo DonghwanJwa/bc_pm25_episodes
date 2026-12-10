@@ -1,0 +1,40 @@
+{
+  "window": "2015-2024",
+  "station_days": 94334,
+  "note": "p-values effectively zero at this sample size; effect size is the point.",
+  "correlations": [
+    {
+      "variable": "Temperature",
+      "column": "temp_c",
+      "n": 90846,
+      "pearson_r": 0.001,
+      "spearman_rho": -0.129,
+      "p_lt_0001": false,
+      "episode_mean": 10.5,
+      "ordinary_mean": 7.6,
+      "cohens_d": 0.31
+    },
+    {
+      "variable": "Wind speed",
+      "column": "wspd_ms",
+      "n": 89472,
+      "pearson_r": -0.149,
+      "spearman_rho": -0.365,
+      "p_lt_0001": true,
+      "episode_mean": 1.4,
+      "ordinary_mean": 2.0,
+      "cohens_d": -0.47
+    },
+    {
+      "variable": "Humidity",
+      "column": "rh_pct",
+      "n": 78617,
+      "pearson_r": -0.024,
+      "spearman_rho": 0.074,
+      "p_lt_0001": true,
+      "episode_mean": 66.6,
+      "ordinary_mean": 72.4,
+      "cohens_d": -0.37
+    }
+  ]
+}

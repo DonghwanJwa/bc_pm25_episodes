@@ -1,0 +1,161 @@
+{
+  "window": "2015-2024",
+  "threshold": 27,
+  "regions": [
+    {
+      "region": "07 - Omineca-Peace",
+      "stations": 14,
+      "station_days": 26447,
+      "mean": 9.0,
+      "median": 5.1,
+      "episode_days": 1232,
+      "episode_pct": 4.66
+    },
+    {
+      "region": "04 - Kootenay",
+      "stations": 8,
+      "station_days": 15190,
+      "mean": 9.6,
+      "median": 6.4,
+      "episode_days": 563,
+      "episode_pct": 3.71
+    },
+    {
+      "region": "03 - Southern Interior",
+      "stations": 10,
+      "station_days": 14596,
+      "mean": 9.2,
+      "median": 6.0,
+      "episode_days": 493,
+      "episode_pct": 3.38
+    },
+    {
+      "region": "05 - Cariboo",
+      "stations": 5,
+      "station_days": 7023,
+      "mean": 9.5,
+      "median": 6.3,
+      "episode_days": 233,
+      "episode_pct": 3.32
+    },
+    {
+      "region": "01 - Vancouver Island",
+      "stations": 15,
+      "station_days": 38694,
+      "mean": 6.6,
+      "median": 4.9,
+      "episode_days": 456,
+      "episode_pct": 1.18
+    },
+    {
+      "region": "02 - Lower Mainland",
+      "stations": 29,
+      "station_days": 88468,
+      "mean": 5.7,
+      "median": 4.4,
+      "episode_days": 1031,
+      "episode_pct": 1.17
+    },
+    {
+      "region": "06 - Skeena",
+      "stations": 15,
+      "station_days": 30548,
+      "mean": 5.8,
+      "median": 4.2,
+      "episode_days": 273,
+      "episode_pct": 0.89
+    }
+  ],
+  "years": [
+    {
+      "year": 2015,
+      "stations": 68,
+      "station_days": 20649,
+      "mean": 6.9,
+      "median": 5.5,
+      "episode_days": 241,
+      "episode_pct": 1.17
+    },
+    {
+      "year": 2016,
+      "stations": 63,
+      "station_days": 20515,
+      "mean": 5.5,
+      "median": 4.5,
+      "episode_days": 83,
+      "episode_pct": 0.4
+    },
+    {
+      "year": 2017,
+      "stations": 69,
+      "station_days": 22070,
+      "mean": 8.0,
+      "median": 5.0,
+      "episode_days": 901,
+      "episode_pct": 4.08
+    },
+    {
+      "year": 2018,
+      "stations": 68,
+      "station_days": 21302,
+      "mean": 8.9,
+      "median": 5.4,
+      "episode_days": 729,
+      "episode_pct": 3.42
+    },
+    {
+      "year": 2019,
+      "stations": 66,
+      "station_days": 21304,
+      "mean": 6.2,
+      "median": 5.1,
+      "episode_days": 96,
+      "episode_pct": 0.45
+    },
+    {
+      "year": 2020,
+      "stations": 64,
+      "station_days": 21893,
+      "mean": 6.6,
+      "median": 4.4,
+      "episode_days": 389,
+      "episode_pct": 1.78
+    },
+    {
+      "year": 2021,
+      "stations": 67,
+      "station_days": 22543,
+      "mean": 6.5,
+      "median": 4.6,
+      "episode_days": 426,
+      "episode_pct": 1.89
+    },
+    {
+      "year": 2022,
+      "stations": 69,
+      "station_days": 23490,
+      "mean": 6.5,
+      "median": 4.7,
+      "episode_days": 361,
+      "episode_pct": 1.54
+    },
+    {
+      "year": 2023,
+      "stations": 69,
+      "station_days": 23709,
+      "mean": 8.2,
+      "median": 5.0,
+      "episode_days": 898,
+      "episode_pct": 3.79
+    },
+    {
+      "year": 2024,
+      "stations": 68,
+      "station_days": 23491,
+      "mean": 5.4,
+      "median": 4.1,
+      "episode_days": 157,
+      "episode_pct": 0.67
+    }
+  ]
+}

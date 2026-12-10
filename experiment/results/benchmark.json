@@ -1,0 +1,41 @@
+{
+  "engines": [
+    "pandas",
+    "spark"
+  ],
+  "skipped": [],
+  "sizes": [
+    1
+  ],
+  "runs": [
+    {
+      "engine": "pandas",
+      "size_years": 1,
+      "station_days": 23491,
+      "episode_days": 157,
+      "compute_seconds": 0.78,
+      "wall_seconds": 0.87,
+      "peak_memory_mb": 226.8,
+      "result_csv": "/Users/donghwanjwa/Projects/bc_air_pollution/PM25_Episodes/experiment/output/pandas_1.csv"
+    },
+    {
+      "engine": "spark",
+      "size_years": 1,
+      "station_days": 23491,
+      "episode_days": 157,
+      "compute_seconds": 5.38,
+      "wall_seconds": 5.87,
+      "peak_memory_mb": 1081.5,
+      "result_csv": "/Users/donghwanjwa/Projects/bc_air_pollution/PM25_Episodes/experiment/output/spark_1.csv"
+    }
+  ],
+  "result_match": [
+    {
+      "size": 1,
+      "a": "pandas",
+      "b": "spark",
+      "match": true,
+      "detail": "23,491 shared station-days, 0 episode-label diffs, 0+0 boundary-only days"
+    }
+  ]
+}

@@ -1,0 +1,138 @@
+{
+  "window": "2015-2024",
+  "rows_labeled": 5627462,
+  "valid_hours": 5309862,
+  "by_season": [
+    {
+      "season": "Winter",
+      "valid_hours": 1319966,
+      "pct": 24.9,
+      "mean": 6.5,
+      "median": 4.3
+    },
+    {
+      "season": "Spring",
+      "valid_hours": 1338407,
+      "pct": 25.2,
+      "mean": 5.5,
+      "median": 4.0
+    },
+    {
+      "season": "Summer",
+      "valid_hours": 1331501,
+      "pct": 25.1,
+      "mean": 8.0,
+      "median": 4.2
+    },
+    {
+      "season": "Fall",
+      "valid_hours": 1319988,
+      "pct": 24.9,
+      "mean": 7.7,
+      "median": 4.8
+    }
+  ],
+  "by_hour": [
+    {
+      "hour": 0,
+      "mean": 7.8
+    },
+    {
+      "hour": 1,
+      "mean": 7.5
+    },
+    {
+      "hour": 2,
+      "mean": 7.2
+    },
+    {
+      "hour": 3,
+      "mean": 6.8
+    },
+    {
+      "hour": 4,
+      "mean": 6.5
+    },
+    {
+      "hour": 5,
+      "mean": 6.3
+    },
+    {
+      "hour": 6,
+      "mean": 6.4
+    },
+    {
+      "hour": 7,
+      "mean": 6.5
+    },
+    {
+      "hour": 8,
+      "mean": 6.7
+    },
+    {
+      "hour": 9,
+      "mean": 6.8
+    },
+    {
+      "hour": 10,
+      "mean": 6.8
+    },
+    {
+      "hour": 11,
+      "mean": 6.6
+    },
+    {
+      "hour": 12,
+      "mean": 6.4
+    },
+    {
+      "hour": 13,
+      "mean": 6.2
+    },
+    {
+      "hour": 14,
+      "mean": 6.0
+    },
+    {
+      "hour": 15,
+      "mean": 5.9
+    },
+    {
+      "hour": 16,
+      "mean": 6.0
+    },
+    {
+      "hour": 17,
+      "mean": 6.4
+    },
+    {
+      "hour": 18,
+      "mean": 7.0
+    },
+    {
+      "hour": 19,
+      "mean": 7.6
+    },
+    {
+      "hour": 20,
+      "mean": 8.0
+    },
+    {
+      "hour": 21,
+      "mean": 8.2
+    },
+    {
+      "hour": 22,
+      "mean": 8.3
+    },
+    {
+      "hour": 23,
+      "mean": 8.1
+    }
+  ],
+  "peak_hour": 22,
+  "peak_hour_mean": 8.3,
+  "trough_hour": 15,
+  "trough_hour_mean": 5.9,
+  "output": "output/pm25_labeled_2015_2024.csv.gz"
+}

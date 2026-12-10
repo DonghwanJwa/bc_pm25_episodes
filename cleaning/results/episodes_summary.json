@@ -1,0 +1,45 @@
+{
+  "window": "2015-2024",
+  "threshold": 27,
+  "station_days_evaluated": 220966,
+  "episode_days": 4281,
+  "episode_days_pct": 1.94,
+  "stations_total": 96,
+  "stations_with_episodes": 85,
+  "episode_events": 1744,
+  "longest_event_days": 28,
+  "longest_event_station": "Vanderhoof Courthouse",
+  "valid_hours": 5309862,
+  "exceed_hours": 141324,
+  "exceed_hours_pct": 2.66,
+  "episode_days_by_year": {
+    "2015": 241,
+    "2016": 83,
+    "2017": 901,
+    "2018": 729,
+    "2019": 96,
+    "2020": 389,
+    "2021": 426,
+    "2022": 361,
+    "2023": 898,
+    "2024": 157
+  },
+  "top_years": [
+    {
+      "year": 2017,
+      "episode_days": 901
+    },
+    {
+      "year": 2023,
+      "episode_days": 898
+    },
+    {
+      "year": 2018,
+      "episode_days": 729
+    }
+  ],
+  "outputs": [
+    "output/pm25_episodes_2015_2024.csv.gz",
+    "output/episodes_by_station_2015_2024.csv.gz"
+  ]
+}

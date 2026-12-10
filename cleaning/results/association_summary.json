@@ -1,0 +1,52 @@
+{
+  "window": "2015-2024",
+  "threshold": 27,
+  "station_days_with_weather": 94334,
+  "episode_days": 2197,
+  "weather": {
+    "temp_c": {
+      "episode_mean": 10.5,
+      "nonepisode_mean": 7.6,
+      "episode_n": 2084,
+      "nonepisode_n": 88762
+    },
+    "wspd_ms": {
+      "episode_mean": 1.4,
+      "nonepisode_mean": 2.0,
+      "episode_n": 2040,
+      "nonepisode_n": 87432
+    },
+    "rh_pct": {
+      "episode_mean": 66.6,
+      "nonepisode_mean": 72.4,
+      "episode_n": 2028,
+      "nonepisode_n": 76589
+    }
+  },
+  "by_season": [
+    {
+      "season": "Winter",
+      "episode_days": 396,
+      "episode_rate_pct": 1.68,
+      "share_of_episodes_pct": 18.0
+    },
+    {
+      "season": "Spring",
+      "episode_days": 186,
+      "episode_rate_pct": 0.78,
+      "share_of_episodes_pct": 8.5
+    },
+    {
+      "season": "Summer",
+      "episode_days": 1026,
+      "episode_rate_pct": 4.39,
+      "share_of_episodes_pct": 46.7
+    },
+    {
+      "season": "Fall",
+      "episode_days": 589,
+      "episode_rate_pct": 2.52,
+      "share_of_episodes_pct": 26.8
+    }
+  ]
+}

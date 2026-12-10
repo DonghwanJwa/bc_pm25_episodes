@@ -1,0 +1,21 @@
+{
+  "window": "2015-2024",
+  "percentile": 95,
+  "min_history_days": 365,
+  "min_history_hours": 8760,
+  "stations_total": 96,
+  "stations_qualifying": 82,
+  "qualifying_station_days": 218667,
+  "pctl_episode_days": 10859,
+  "pctl_episode_days_pct": 4.97,
+  "station_p95_daily_median": 14.8,
+  "station_p95_daily_min": 5.5,
+  "station_p95_daily_max": 74.7,
+  "hourly_stations_qualifying": 82,
+  "exceed_hours": 256051,
+  "exceed_hours_pct": 4.87,
+  "outputs": [
+    "output/pm25_pctl_episodes_2015_2024.csv.gz",
+    "output/station_percentiles_2015_2024.csv.gz"
+  ]
+}

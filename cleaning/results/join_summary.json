@@ -1,0 +1,33 @@
+{
+  "window": "2015-2024",
+  "join_key": [
+    "EMS_ID",
+    "DATE_PST"
+  ],
+  "base": "PM25",
+  "base_rows": 5627462,
+  "base_valid_rows": 5309829,
+  "coverage": {
+    "temp_c": {
+      "source": "TEMP_MEAN.csv",
+      "rows_with_value": 2343398,
+      "coverage_pct": 41.64,
+      "coverage_on_valid_pm25_pct": 41.15
+    },
+    "wspd_ms": {
+      "source": "WSPD_SCLR.csv",
+      "rows_with_value": 2316290,
+      "coverage_pct": 41.16,
+      "coverage_on_valid_pm25_pct": 40.61
+    },
+    "rh_pct": {
+      "source": "HUMIDITY.csv",
+      "rows_with_value": 2025487,
+      "coverage_pct": 35.99,
+      "coverage_on_valid_pm25_pct": 35.68
+    }
+  },
+  "complete_rows_all_four_valid": 1800025,
+  "complete_rate_pct": 33.9,
+  "output": "output/joined_2015_2024.csv.gz"
+}
