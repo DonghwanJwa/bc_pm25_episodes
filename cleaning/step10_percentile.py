@@ -1,34 +1,17 @@
-"""Step 10 - station-specific percentile detection (Task 12).
-
-The second, relative episode definition. Instead of one national level, each
-station is compared against its own distribution, so a value that is unusual
-for a clean coastal site is caught even if it stays below the national level.
-
-  A. Compute per-station P95 of the 24-hour mean PM2.5 (and, as context, of the
-     hourly values). A station's 95th percentile is its relative threshold.
-  B. Flag exceedances: a station-day whose 24-hour mean is above the station's
-     daily P95 is a percentile episode day; hourly readings above the station's
-     hourly P95 are counted as context.
-  C. Check minimum history: a percentile is computed only for a station with at
-     least MIN_HISTORY_DAYS valid station-days (daily) / MIN_HISTORY_HOURS valid
-     hours (hourly), so short records do not get an unstable threshold.
-
-This mirrors Task 11 (daily episode + hourly context) so Task 13 can compare the
-national and percentile episode-day sets directly.
-
-Run after the daily mean and cleaning steps:
-    python3 run_all.py --save-steps
-    python3 step7_daily_mean.py
-    python3 step10_percentile.py
-Writes output/pm25_pctl_episodes_<window>.csv.gz,
-       output/station_percentiles_<window>.csv.gz,
-       results/percentile_summary.{json,md}.
+"""
+Step 10: Station-specific percentile detection
+- The relative episode definition: each station is compared against its own
+distribution, so a value that is unusual for a clean coastal site is caught even
+if it stays below the national level.
+- Computes per-station P95 of the 24-hour mean PM2.5 (and hourly values as
+context); a station-day above its daily P95 is a percentile episode day.
+- A percentile is computed only for a station with at least MIN_HISTORY_DAYS valid
+station-days (daily) or MIN_HISTORY_HOURS valid hours (hourly), so short records
+do not get an unstable threshold.
 """
 import json
-
 import numpy as np
 import pandas as pd
-
 from config import (TARGET, JOIN_VALUE, PERCENTILE, MIN_HISTORY_DAYS,
                     MIN_HISTORY_HOURS, YEARS, OUT_DIR, RESULTS_DIR)
 from common import ensure_dirs, load_inter

@@ -1,16 +1,10 @@
-"""Step 6 - Air quality and meteorological joining (Task 8).
-
-Left-joins the cleaned PM2.5 table with each cleaned weather parameter on the
-station-hour key (EMS_ID, DATE_PST), so every PM2.5 record keeps its row and
-gains temperature, wind speed and humidity where a reading exists.
-
-Run cleaning first so the step-5 checkpoints exist:
-    python3 run_all.py --save-steps
-    python3 step6_join.py
-Writes output/joined_<window>.csv.gz and results/join_summary.{json,md}.
+"""
+Step 6: Air quality and meteorological joining
+- Left-joins the cleaned PM2.5 table with each cleaned weather parameter on the
+station-hour key (EMS_ID, DATE_PST), so every PM2.5 record keeps its row and gains
+temperature, wind speed and humidity where a reading exists.
 """
 import json
-
 from config import (JOIN_KEY, JOIN_VALUE, TARGET, WEATHER_JOIN, YEARS,
                     OUT_DIR, RESULTS_DIR)
 from common import ensure_dirs, load_inter

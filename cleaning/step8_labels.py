@@ -1,22 +1,11 @@
-"""Step 8 - season and hour-of-day labels (Task 10).
-
-Feature engineering on the cleaned hourly PM2.5. Two labels are derived from the
-parsed DATE_PST timestamp:
-
-  A. season  - meteorological season from the calendar month.
-  B. hour    - hour of day (0-23), hour-ending Pacific Standard Time.
-
-Labels are added as new columns; no row is dropped and no value is changed, so
-later tasks can group PM2.5 by season (RQ2) and look at the diurnal cycle.
-Distributions are summarised to confirm the labels are sensible.
-
-Run after cleaning (needs the step-5 PM2.5 checkpoint):
-    python3 run_all.py --save-steps
-    python3 step8_labels.py
-Writes output/pm25_labeled_<window>.csv.gz and results/labels_summary.{json,md}.
+"""
+Step 8: Season and hour-of-day labels
+- Derives two labels from the parsed DATE_PST: season (meteorological season from
+the calendar month) and hour (hour of day 0-23, hour-ending PST).
+- Labels are added as new columns; no row is dropped and no value is changed, so
+later tasks can group PM2.5 by season and look at the diurnal cycle.
 """
 import json
-
 from config import TARGET, JOIN_VALUE, YEARS, OUT_DIR, RESULTS_DIR
 from common import ensure_dirs, load_inter
 

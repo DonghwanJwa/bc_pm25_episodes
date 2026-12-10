@@ -1,17 +1,14 @@
-"""Step 4 - Resolve station-hour duplicates (maps to Task 5: Duplicate record resolution).
-
-Some station-hours appear more than once (multi-instrument records). The
+"""
+Step 4: Resolve station-hour duplicates
+- Some station-hours appear more than once (multi-instrument records). The
 pick-one rule keeps a single row per (EMS_ID, DATE_PST): prefer a row that has
 a valid reading, and among those keep the largest RAW_VALUE. The max is a
 conservative choice for episode detection so real exceedances are not lost.
-Standalone:  python3 step4_dedup.py PM25
 """
 import json
 import sys
-
 from config import DUP_KEY
 from common import load_inter, save_inter
-
 
 def run(df):
     df = df.copy()

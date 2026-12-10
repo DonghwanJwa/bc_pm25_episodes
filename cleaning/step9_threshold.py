@@ -1,28 +1,16 @@
-"""Step 9 - national-threshold episode detection (Task 11).
-
-Flags elevated-PM2.5 episodes against Canada's 24-hour reference level of
-27 ug/m3 (config.NATIONAL_THRESHOLD).
-
-  A. Apply the 27 ug/m3 threshold to the 24-hour mean (Task 9 daily table).
-  B. Flag episode days (daily mean above the threshold) and, as a supplement,
-     episode hours (single hourly readings above the same level; the 27 level is
-     a 24-hour standard, so hourly exceedance is reported only as context).
-  C. Count episodes per station: episode days, and distinct multi-day events
-     (runs of consecutive episode days).
-
-Run after the daily mean and cleaning steps:
-    python3 run_all.py --save-steps
-    python3 step7_daily_mean.py
-    python3 step9_threshold.py
-Writes output/pm25_episodes_<window>.csv.gz,
-       output/episodes_by_station_<window>.csv.gz,
-       results/episodes_summary.{json,md}.
+"""
+Step 9: National-threshold episode detection
+- Flags elevated-PM2.5 episodes against Canada's 24-hour reference level of
+27 ug/m3 (config.NATIONAL_THRESHOLD), applied to the 24-hour mean daily table.
+- Flags episode days (daily mean above the threshold) and, as a supplement,
+episode hours (single hourly readings above the same level, reported only as
+context since 27 is a 24-hour standard).
+- Counts episodes per station: episode days and distinct multi-day events (runs
+of consecutive episode days).
 """
 import json
-
 import numpy as np
 import pandas as pd
-
 from config import (TARGET, JOIN_VALUE, NATIONAL_THRESHOLD, YEARS,
                     OUT_DIR, RESULTS_DIR)
 from common import ensure_dirs, load_inter

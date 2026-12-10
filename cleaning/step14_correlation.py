@@ -1,28 +1,17 @@
-"""Step 14 - correlation and group comparison (Task 16, RQ2).
-
-Quantifies the weather association from Task 15 with simple statistics, using
-only numpy and pandas (no scipy), which is safe because the sample is large.
-
-  A. Correlate daily PM2.5 with each weather variable (Pearson r and Spearman
-     rho, the rank correlation that tolerates the skewed PM2.5 distribution).
-  B. Compare episode vs ordinary days with a standardized effect size
-     (Cohen's d) and a large-sample significance check.
-  C. State association, not causation (in the write-up).
-
+"""
+Step 14: Correlation and group comparison
+- Quantifies the weather association with simple statistics, using only numpy and
+pandas (no scipy), which is safe because the sample is large.
+- Correlates daily PM2.5 with each weather variable (Pearson r and Spearman rho,
+the rank correlation that tolerates the skewed PM2.5 distribution).
+- Compares episode vs ordinary days with a standardized effect size (Cohen's d).
 With tens of thousands of station-days the p-values are effectively zero, so the
-effect size, not significance, is what matters; this is reported and discussed.
-
-Run after Task 15:
-    python3 step13_association.py
-    python3 step14_correlation.py
-Writes results/correlation_summary.{json,md}.
+effect size, not significance, is what matters. This is association, not causation.
 """
 import json
 import math
-
 import numpy as np
 import pandas as pd
-
 from config import YEARS, OUT_DIR, RESULTS_DIR
 from common import ensure_dirs
 

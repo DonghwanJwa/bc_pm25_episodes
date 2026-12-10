@@ -1,28 +1,15 @@
-"""Step 11 - agreement between the two episode definitions (Task 13).
-
-Compares the national-threshold episode days (Task 11) with the station-specific
-percentile episode days (Task 12) on the same population.
-
-  A. Compare episode sets. Both detectors label the same station-days, so each
-     qualifying station-day is national-only, percentile-only, both, or neither.
-     The comparison is limited to stations that qualify for a percentile
-     (Task 12 minimum history), the only days where both labels exist.
-  B. Compute an overlap metric: Jaccard = intersection / union of the two
-     episode-day sets, plus how much of each set the other recovers.
-  C. Review disagreements: national-only days (above 27 ug/m3 but not unusual for
-     that station) and percentile-only days (locally unusual but below 27).
-
-Run after Task 11 and Task 12:
-    python3 step9_threshold.py
-    python3 step10_percentile.py
-    python3 step11_agreement.py
-Writes output/episode_agreement_<window>.csv.gz and
-       results/agreement_summary.{json,md}.
+"""
+Step 11: Agreement between the two episode definitions
+- Compares the national-threshold episode days with the station-specific
+percentile episode days on the same population (only station-days that qualify for
+a percentile, the days where both labels exist).
+- Classifies each qualifying station-day as national-only, percentile-only, both
+or neither, and computes a Jaccard overlap of the two episode-day sets.
+- Reviews disagreements: national-only days (above 27 ug/m3 but not unusual for
+that station) and percentile-only days (locally unusual but below 27).
 """
 import json
-
 import pandas as pd
-
 from config import NATIONAL_THRESHOLD, PERCENTILE, YEARS, OUT_DIR, RESULTS_DIR
 from common import ensure_dirs
 

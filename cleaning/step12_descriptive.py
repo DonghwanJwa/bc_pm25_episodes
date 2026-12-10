@@ -1,24 +1,13 @@
-"""Step 12 - descriptive statistics by station and region (Task 14).
-
-Summarises the cleaned daily PM2.5 and the national-threshold episode days
+"""
+Step 12: Descriptive statistics by station and region
+- Summarises the cleaned daily PM2.5 and the national-threshold episode days
 across space and time, so later sections can describe where and when episodes
 happen.
-
-  A. Aggregate by BC's 7 air-quality regions.
-  B. Summarise by year (shows the wildfire-smoke years).
-  C. Build the summary tables that feed the report.
-
-Run after Task 9 and Task 11:
-    python3 step7_daily_mean.py
-    python3 step9_threshold.py
-    python3 step12_descriptive.py
-Writes output/region_summary_<window>.csv.gz, output/year_summary_<window>.csv.gz
-and results/descriptive_summary.{json,md}.
+- Aggregates by BC's 7 air-quality regions and by year (which shows the
+wildfire-smoke years), building the summary tables that feed the report.
 """
 import json
-
 import pandas as pd
-
 from config import NATIONAL_THRESHOLD, YEARS, OUT_DIR, RESULTS_DIR
 from common import ensure_dirs
 

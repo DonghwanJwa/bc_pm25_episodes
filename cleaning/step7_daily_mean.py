@@ -1,18 +1,11 @@
-"""Step 7 - 24-hour mean PM2.5 derivation (Task 9).
-
-Builds the daily (calendar-day) mean PM2.5 per station from the cleaned hourly
-data. A station-day is kept only when it has at least DAILY_MIN_VALID_HOURS
-valid hours, so sparse days do not produce misleading means.
-
-Run after cleaning (needs the step-5 PM2.5 checkpoint):
-    python3 run_all.py --save-steps
-    python3 step7_daily_mean.py
-Writes output/pm25_daily_<window>.csv.gz and results/daily_summary.{json,md}.
+"""
+Step 7: 24-hour mean PM2.5 derivation
+- Builds the daily (calendar-day) mean PM2.5 per station from the cleaned hourly
+data. A station-day is kept only when it has at least DAILY_MIN_VALID_HOURS valid
+hours, so sparse days do not produce misleading means.
 """
 import json
-
 import numpy as np
-
 from config import (TARGET, JOIN_VALUE, DAILY_MIN_VALID_HOURS, NATIONAL_THRESHOLD,
                     YEARS, OUT_DIR, RESULTS_DIR)
 from common import ensure_dirs, load_inter

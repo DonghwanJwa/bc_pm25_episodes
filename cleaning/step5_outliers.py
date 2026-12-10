@@ -1,16 +1,13 @@
-"""Step 5 - Negative and outlier treatment (maps to Task 6: Outlier and negative value treatment).
-
-For parameters where a negative value is physically impossible (PM2.5, wind
-speed, humidity) negatives are marked invalid (set to null). Temperature keeps
-its negatives. Real high values are kept, no upper cap, so genuine pollution
-episodes survive. This is the final cleaned table.
-Standalone:  python3 step5_outliers.py PM25
+"""
+Step 5: Negative and outlier treatment
+- Negatives are physically impossible for PM2.5, wind speed and humidity, so they
+are marked invalid (set to null). Temperature keeps its negatives.
+- No upper cap: real high values are kept so genuine pollution episodes survive.
+This is the final cleaned table.
 """
 import json
 import sys
-
 import numpy as np
-
 from config import PARAMS
 from common import load_inter, save_inter
 

@@ -1,29 +1,15 @@
-"""Step 13 - association of episodes with weather and time (Task 15, RQ2).
-
-Describes the conditions under which national-threshold episode days occur, using
-the co-located weather from the join (Task 8) and the season/hour labels.
-
-  A. Episode vs non-episode conditions: average temperature, wind speed and
-     humidity on episode days against ordinary days.
-  B. Distributions by temperature, wind, season and hour: episode share by
-     season, and the wind/temperature contrast.
-  C. Summarise patterns (done in the write-up): episodes are described, not
-     explained - this is association, not causation.
-
-Only station-days that have both a valid daily PM2.5 and co-located weather are
-used, so coverage is the ~40 percent same-station subset from Task 8.
-
-Run after Task 8 and Task 11:
-    python3 step6_join.py
-    python3 step9_threshold.py
-    python3 step13_association.py
-Writes output/daily_weather_episode_<window>.csv.gz and
-       results/association_summary.{json,md}.
+"""
+Step 13: Association of episodes with weather and time
+- Describes the conditions under which national-threshold episode days occur,
+using the co-located weather from the join and the season/hour labels.
+- Compares episode vs ordinary days (average temperature, wind speed and humidity)
+and breaks episodes down by season and hour.
+- Only station-days with both a valid daily PM2.5 and co-located weather are used,
+so coverage is the ~40 percent same-station subset. This is association, not
+causation.
 """
 import json
-
 import pandas as pd
-
 from config import NATIONAL_THRESHOLD, YEARS, OUT_DIR, RESULTS_DIR
 from common import ensure_dirs
 

@@ -1,21 +1,17 @@
-"""Step 2 - Parse data types (maps to Task 7: Data type and format parsing).
-
-Parses DATE_PST to a timestamp, casts RAW_VALUE/ROUNDED_VALUE to numbers, and
+"""
+Step 2: Parse data types
+- Parses DATE_PST to a timestamp, casts RAW_VALUE/ROUNDED_VALUE to numbers, and
 turns the missing tokens (notably the literal "NA") into real nulls so later
 steps can measure and handle gaps correctly.
-Standalone:  python3 step2_parse_types.py PM25
 """
 import json
 import sys
-
 import pandas as pd
-
 from config import MISSING_TOKENS, DATE_FORMAT
 from common import load_inter, save_inter
 
 NUM_COLS = ["RAW_VALUE", "ROUNDED_VALUE"]
 TEXT_COLS = ["STATION_NAME", "EMS_ID", "REGION"]
-
 
 def run(df):
     df = df.copy()

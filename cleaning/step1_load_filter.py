@@ -1,14 +1,11 @@
-"""Step 1 - Load and filter (maps to Task 3: Filtering to target years and parameters).
-
-Reads one parameter's CSVs for the target years and keeps the needed columns.
-Standalone:  python3 step1_load_filter.py PM25
+"""
+Step 1: Load and filter
+- Reads parameter's CSVs for the target years and keeps the needed columns.
 """
 import json
 import sys
-
 from config import YEARS
 from common import load_raw, save_inter
-
 
 def run(param):
     df, per_year = load_raw(param)

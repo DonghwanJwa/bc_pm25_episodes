@@ -1,15 +1,12 @@
-"""Step 3 - Missing value report, keep gaps (maps to Task 4: Missing value handling).
-
-Measures the missing rate on RAW_VALUE and flags each row as valid or not.
-Policy: keep gaps, no imputation. Nothing is dropped or filled here; missing
+"""
+Step 3: Missing value report, keep gaps
+- Measures the missing rate on RAW_VALUE and flags each row as valid or not.
+- Policy: keep gaps, no imputation. Nothing is dropped or filled here; missing
 rows are simply marked so aggregates can skip them later.
-Standalone:  python3 step3_missing_report.py PM25
 """
 import json
 import sys
-
 from common import load_inter, save_inter
-
 
 def run(df):
     df = df.copy()
