@@ -37,12 +37,25 @@ bc_pm25_episodes/
 │   ├── run_one.py
 │   ├── results/             # benchmark.json / benchmark.md
 │   └── output/              # per-run result CSVs (git-ignored)
+├── charts/              # figures for the write-up (matplotlib, PNG + SVG)
+│   ├── make_charts.py       # Section XX figures from the result summaries
+│   ├── episode_timeseries.py, episode_refinements.py   # trend + refinement charts
+│   ├── style.py, data.py    # shared palette/defaults and data loader
+│   └── figures/             # generated PNG + SVG
 ├── data/                # raw dataset (NOT included, git-ignored) — you download it
 └── README.md
 ```
 
-See [`cleaning/README.md`](cleaning/README.md) and
-[`experiment/README.md`](experiment/README.md) for the details of each part.
+See [`cleaning/README.md`](cleaning/README.md),
+[`experiment/README.md`](experiment/README.md) and
+[`charts/README.md`](charts/README.md) for the details of each part.
+
+| Directory | Role | Output |
+|---|---|---|
+| `cleaning/` | Data prep, episode detection and analysis (steps 1-14) | cleaned data in `output/` (git-ignored), summaries in `results/` |
+| `experiment/` | Scalability experiment, pandas vs PySpark | `experiment/results/benchmark.{json,md}` |
+| `charts/` | Figures for the write-up (matplotlib, PNG + SVG) | images in `charts/figures/` |
+| `data/` | Raw dataset you download | — (git-ignored) |
 
 ## Data (download it yourself)
 
@@ -124,8 +137,9 @@ visible, `benchmark.py` skips Spark and benchmarks pandas alone. See
 [`experiment/README.md`](experiment/README.md) for the Java and `JAVA_HOME`
 notes.
 
-The pandas pipeline that forms the comparison baseline is being finalised by a
-teammate, so treat the experiment results as work in progress.
+Both pipelines are in place. The benchmark here was run on a single machine in
+local mode, so treat the scalability numbers as a single-machine snapshot rather
+than a cluster result.
 
 ## What is and is not committed
 
@@ -141,9 +155,10 @@ OS files. See [`.gitignore`](.gitignore).
 - Data preparation and cleaning: complete.
 - Episode detection (national threshold and station percentile), agreement,
   descriptive statistics, weather association and correlation: complete.
-- Scalability experiment: scaffold in place, pandas comparison being finalised.
-- Visualization, interpretation, reproducibility notes and the final report:
-  planned.
+- Scalability experiment: both pipelines in place; benchmark run on a single
+  machine (full multi-size sweep still to come).
+- Visualization and the figures in `charts/`: complete.
+- Interpretation and the final report: in progress.
 
 ## Authors
 
