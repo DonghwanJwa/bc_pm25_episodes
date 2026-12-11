@@ -37,22 +37,38 @@ Results are written to `results/summary.json` and `results/summary.md` (these ar
 the numbers meant to be copied into the project Google Doc). Cleaned data stays
 local under `output/`.
 
-## Steps (run in this order)
+## Source files
 
-Each step is a standalone script that reads the previous step's output from
-`output/` and writes the next one, so you can run them one at a time
-(`python3 step2_parse_types.py PM25`) or all at once with `run_all.py`.
+`config.py` and `common.py` are shared settings and IO helpers. `run_all.py`
+runs steps 1 to 5 for every parameter; steps 6 to 14 are PM2.5 analysis scripts
+run after it, each standalone (`python3 step2_parse_types.py PM25`). Cleaned data
+(`*.csv.gz`) and step checkpoints (`*.pkl`) go to `output/` (git-ignored);
+summaries (`*_summary.{json,md}`) go to `results/` (committed). The year suffix
+`_2015_2024` is shortened to `*` below.
 
-| Script | Does | Project task |
+| Script | Role | Writes |
 |---|---|---|
-| `step1_load_filter.py` | Load the parameter's 2015-2024 CSVs, keep needed columns | 3 Filtering |
-| `step2_parse_types.py` | Parse timestamp, cast numbers, turn `NA` into real null | 7 Type parsing |
-| `step3_missing_report.py` | Measure missing rate, flag valid rows, keep gaps | 4 Missing handling |
-| `step4_dedup.py` | One record per (EMS_ID, DATE_PST) | 5 Duplicate resolution |
-| `step5_outliers.py` | Mark negatives invalid (except temperature), keep real highs | 6 Outlier/negative |
+| `config.py` | Window, parameters, thresholds, paths, data resolver | — |
+| `common.py` | Shared IO helpers (load/save checkpoints, output dirs) | — |
+| `run_all.py` | Run steps 1-5 for every parameter | `<PARAM>_clean_*.csv.gz`, `results/summary.{json,md}` |
+| `step1_load_filter.py` | Load the 2015-2024 CSVs, keep needed columns (Task 3) | `output/<PARAM>__01_loaded.pkl` |
+| `step2_parse_types.py` | Parse timestamp, cast numbers, `NA` → null (Task 7) | `__02_parsed.pkl` |
+| `step3_missing_report.py` | Measure missing rate, flag valid rows, keep gaps (Task 4) | `__03_missing.pkl` |
+| `step4_dedup.py` | One record per (EMS_ID, DATE_PST) (Task 5) | `__04_dedup.pkl` |
+| `step5_outliers.py` | Mark negatives invalid except temperature, keep highs (Task 6) | `__05_clean.pkl` |
+| `step6_join.py` | Left-join PM2.5 with weather on station-hour (Task 8) | `joined_*.csv.gz`, `join_summary.*` |
+| `step7_daily_mean.py` | 24-hour mean per station, kept at >= 18 valid hours (Task 9) | `pm25_daily_*.csv.gz`, `daily_summary.*` |
+| `step8_labels.py` | Add season and hour-of-day labels (Task 10) | `pm25_labeled_*.csv.gz`, `labels_summary.*` |
+| `step9_threshold.py` | National 27 ug/m3 episode detection (Task 11) | `pm25_episodes_*`, `episodes_by_station_*`, `episodes_summary.*` |
+| `step10_percentile.py` | Station P95 relative episode detection (Task 12) | `pm25_pctl_episodes_*`, `station_percentiles_*`, `percentile_summary.*` |
+| `step11_agreement.py` | Compare the two episode definitions (Task 13) | `episode_agreement_*`, `agreement_summary.*` |
+| `step12_descriptive.py` | Episodes by region and by year (Task 14) | `region_summary_*`, `year_summary_*`, `descriptive_summary.*` |
+| `step13_association.py` | Episodes vs weather, season and hour (Task 15) | `daily_weather_episode_*`, `association_summary.*` |
+| `step14_correlation.py` | Correlation and effect size (Task 16) | `correlation_summary.*` |
+| `episode_criteria_test.py` | Supplementary test of persistence and seasonal z-score definitions | prints a summary (no file) |
 
-The execution order is the logical one (types are parsed before gaps are
-measured). The task numbers above are the documentation labels in the Google Doc.
+The task numbers are the documentation labels in the Google Doc. The execution
+order is the logical one (types are parsed before gaps are measured).
 
 ## What gets cleaned
 

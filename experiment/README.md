@@ -68,12 +68,10 @@ dataset.
 
 ## Files
 
-| File | Role |
-|---|---|
-| `pipeline_spec.py` | Shared config: paths, columns, cleaning rules, thresholds, input sizes |
-| `pipeline_pandas.py` | pandas pipeline (Task 18) |
-| `pipeline_spark.py` | PySpark pipeline (Task 17) |
-| `run_one.py` | Runs one engine on one size, writes its result CSV (used by the benchmark) |
-| `benchmark.py` | Runs all engines/sizes, measures time + memory, compares results (Task 19) |
-| `output/` | Per-run result CSVs (git-ignored) |
-| `results/` | `benchmark.md` / `benchmark.json` |
+| File | Role | Output |
+|---|---|---|
+| `pipeline_spec.py` | Shared config both engines read: paths, columns, rules, thresholds, input sizes | — |
+| `pipeline_pandas.py` | pandas pipeline (Task 18), the readable five-step baseline | daily episode table (saved by `run_one.py`) |
+| `pipeline_spark.py` | PySpark pipeline (Task 17), same five steps in the DataFrame API | daily episode table (saved by `run_one.py`) |
+| `run_one.py` | Run one engine on one size (used by the benchmark) | `output/<engine>_<size>.csv` (git-ignored) |
+| `benchmark.py` | Run every engine/size, measure time + memory, compare the episode tables (Task 19) | `results/benchmark.{json,md}` |

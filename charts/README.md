@@ -6,7 +6,7 @@ slides), so each is written as both a raster PNG and a vector SVG.
 
 ## What it makes
 
-Running the generator writes six files into `figures/`:
+Running `make_charts.py` writes six files into `figures/`:
 
 | Figure | Files | Shows |
 |---|---|---|
@@ -46,7 +46,15 @@ python3 make_charts.py year       # build one: year | region | benchmark
 
 ## Files
 
-- `style.py` - palette, matplotlib defaults, and the PNG+SVG save helper
-- `data.py` - loads the result JSON files
-- `make_charts.py` - one function per figure, plus a small CLI
-- `figures/` - generated output
+`style.py` and `data.py` are shared helpers. The three generators are separate
+scripts: `make_charts.py` reads the committed result summaries, while
+`episode_timeseries.py` and `episode_refinements.py` read the episode detection
+output under `cleaning/output/`. Each writes a PNG and an SVG into `figures/`.
+
+| Source | Role | Output (in `figures/`) |
+|---|---|---|
+| `style.py` | Okabe-Ito palette, matplotlib defaults, PNG+SVG save helper | — |
+| `data.py` | Loads the committed result JSON summaries | — |
+| `make_charts.py` | Section XX figures: episodes by year, by region, benchmark | `episodes_by_year.*`, `episodes_by_region.*`, `benchmark_pandas_vs_spark.*` |
+| `episode_timeseries.py` | PM2.5 mean and P95 line charts against the 27 level | `pm25_monthly_2024.*`, `pm25_yearly_2015_2024.*` |
+| `episode_refinements.py` | Persistence and seasonal-anomaly comparison (2 panels) | `episode_refinements.*` |
